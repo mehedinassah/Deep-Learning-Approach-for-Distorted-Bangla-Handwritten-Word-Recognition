@@ -47,6 +47,7 @@ Application order: erosion → blur → fade → noise → stains → yellowing.
 ## Repository Structure
 
 ```
+├── pipeline.py           # End-to-end three-stage pipeline (detection → TrOCR → Pix2Pix)
 ├── train.py              # Main training loop (adversarial + L1 + VGG-19 perceptual)
 ├── models.py             # U-Net generator (7-block, 59.5M params) + PatchGAN discriminator
 ├── dataset.py            # Dataset loader with online damage augmentation
@@ -92,6 +93,36 @@ The best checkpoint (`best_model.pth`, epoch 57, ~689 MB) is hosted separately:
 > **[Download best_model.pth — Google Drive / Hugging Face]** *(link to be added)*
 
 Place the downloaded file at `checkpoints/best_model.pth`.
+
+---
+
+## End-to-End Pipeline
+
+`pipeline.py` chains all three stages into a single script:
+
+```
+Stage 1 — Detection    : OpenCV morphological word segmentation
+                         (swap in YOLO weights from Phase 2 for production use)
+Stage 2 — Recognition  : microsoft/trocr-base-handwritten (locally cached, ~1.3 GB)
+                         NOTE: English base model — Bangla fine-tuning = future work
+Stage 3 — Restoration  : Pix2Pix best_model.pth (epoch 57, PSNR 26.62 dB)
+```
+
+```bash
+# Demo: 6 BanglaWriting words, apply damage, run pipeline, save results
+python pipeline.py --demo --output results/demo/
+
+# Single damaged word image
+python pipeline.py --word path/to/word.png --output results/
+
+# Full handwritten page (detection → recognition → restoration)
+python pipeline.py --page path/to/page.jpg --output results/
+
+# Skip TrOCR to save load time
+python pipeline.py --page path/to/page.jpg --output results/ --no-recogniser
+```
+
+The pipeline outputs: individual restored crops, a `*_grid.png` side-by-side summary, and an annotated page with detected word boxes.
 
 ---
 
