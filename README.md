@@ -188,7 +188,7 @@ If you use this code or the dataset in your work, please cite:
 ```bibtex
 @thesis{nassah2026bangla,
   title={Deep Learning Approach for Distorted Bangla Handwritten Word Recognition},
-  author={Nassah, Mehedi},
+  author={Hassan, Mehedi},
   school={BRAC University},
   year={2026},
   type={B.Sc. Thesis}
