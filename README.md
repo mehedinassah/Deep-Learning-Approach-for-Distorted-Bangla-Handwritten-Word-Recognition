@@ -199,4 +199,4 @@ If you use this code or the dataset in your work, please cite:
 
 ## License
 
-MIT License. The model weights and word-crop dataset are provided for academic use only.
+MIT License. The model weights and word-crop dataset are provided for academic use only. 
